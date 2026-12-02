@@ -1,16 +1,13 @@
-Study case - Web API Performance
-================================
+# Study case - Web API Performance
 
 The learning goals of this lab are:
 
 - learn to generate synthetic HTTP traffic,
 - instrument a Python Web API with Prometheus metrics,
 - analyze performance metrics such as response time and throughput,
-- improve the performance of this Web API using your knowledge of queueing theory. 
+- improve the performance of this Web API using your knowledge of queueing theory.
 
-
-Introduction
-------------
+## Introduction
 
 The Web API is provided as a Docker Compose application with Nginx as reverse proxy and a Python Flask application as backend with 4 instances.
 
@@ -22,7 +19,6 @@ graph LR;
   Nginx -- port 5000 --> backend-3;
   Nginx -- port 5000 --> backend-4;
 ```
-
 
 The backend implements two endpoints: `/query1` and `/query2`. The details of these endpoints are not important for this lab.
 
@@ -41,9 +37,7 @@ For this, you will need to:
 
 [^1]: [RED method](https://www.brendangregg.com/methodology.html): **R**ate of requests, **E**rrors, **D**uration of requests.
 
-
-Instrumentation
----------------
+## Instrumentation
 
 In a first step, you will need to add observability to the Web API, in order to measure its performance.
 
@@ -78,7 +72,7 @@ You will use a standard configuration based on Prometheus and Grafana. Prometheu
 ### Test the instrumentation
 
 - Build and run the Docker Compose application.
-- Execute several requests to `/query1` and `/query2` endpoints on `http://localhost:8080`. 
+- Execute several requests to `/query1` and `/query2` endpoints on `http://localhost:8080`.
 - Then, open the Prometheus web interface at `http://localhost:9090` and check that the metric is available.
 
 ### Grafana dashboard
@@ -87,9 +81,7 @@ You will use a standard configuration based on Prometheus and Grafana. Prometheu
 - Add Prometheus as a data source (URL: `http://prometheus:9090`).
 - Configure a new dashboard that uses the Prometheus metric and displays it as a time series graph.
 
-
-Traffic generation
-------------------
+## Traffic generation
 
 In this lab you will use [locust](https://locust.io/) to generate synthetic HTTP traffic to the Web API. Locust can simulate users with different access patterns. It also provides a nice Web UI to monitor the traffic generation and the response time statistics.
 
@@ -103,9 +95,7 @@ This simulates the access pattern described above.
 
 Start locust in the terminal inside the directory where the `locustfile.py` is located.
 
-
-Analyze performance
--------------------
+## Analyze performance
 
 The goal is to analyze the performance of the Web API under a reasonable load such as 60% of the maximum throughput.
 
@@ -117,9 +107,7 @@ Then analyze the application performance using the metrics in Grafana and Locust
 > [!IMPORTANT]
 > Document your observations and conclusions in a file named `Report.md`.
 
-
-Performance improvement
------------------------
+## Performance improvement
 
 Based on the previous analysis and your knowledge of queueing theory, improve the performance of the Web API. There are actually two independent effects that you can use to improve the performance.
 
