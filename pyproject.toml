@@ -1,0 +1,19 @@
+[project]
+name = "pdi-lab-web-api-performance"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Hugo Germano", email = "hugo@germa.no" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "locust>=2.48.0",
+]
+
+[project.scripts]
+pdi-lab-web-api-performance = "pdi_lab_web_api_performance:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
