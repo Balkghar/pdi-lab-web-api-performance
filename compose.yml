@@ -4,16 +4,16 @@ services:
   # --------------------------------------------------------------------------
   backend-1:
     build: ./backend
-    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "app:app"]
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
   backend-2:
     build: ./backend
-    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "app:app"]
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
   backend-3:
     build: ./backend
-    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "app:app"]
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
   backend-4:
     build: ./backend
-    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "app:app"]
+    command: ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "4", "app:app"]
 
   # --------------------------------------------------------------------------
   # Nginx reverse proxy
